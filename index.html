@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITALY TRAVEL - Khám phá nước Ý</title>
+
+<style>
+:root {
+    --blue:#1676a5;
+    --navy:#103b5a;
+    --sky:#eaf6fc;
+    --gold:#d5aa65;
+    --white:#fff;
+    --text:#34495e;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    font-family:Arial,sans-serif;
+    background:#f8fbfd;
+    color:var(--text);
+    line-height:1.65;
+}
+
+header {
+    background:white;
+    padding:15px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 3px 15px #00000012;
+}
+
+.logo {
+    color:var(--blue);
+    font-size:28px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span {color:var(--gold);}
+
+nav {
+    display:flex;
+    flex-wrap:wrap;
+    gap:17px;
+}
+
+nav a {
+    color:var(--navy);
+    font-size:14px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+nav a:hover {color:var(--gold);}
+
+.hero {
+    min-height:620px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:30px;
+    color:white;
+    background:
+    linear-gradient(#092d4b99,#092d4b77),
+    url("https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1800")
+    center/cover;
+}
+
+.hero-content {max-width:850px;}
+
+.hero h1 {
+    font-size:clamp(40px,7vw,75px);
+    letter-spacing:5px;
+}
+
+.hero p {
+    font-size:20px;
+    margin:15px 0 28px;
+}
+
+.btn {
+    display:inline-block;
+    padding:13px 27px;
+    background:var(--gold);
+    color:white;
+    border:0;
+    border-radius:30px;
+    font-weight:bold;
+    text-decoration:none;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover {
+    background:var(--blue);
+    transform:translateY(-3px);
+}
+
+section {padding:75px 7%;}
+
+.section-title {
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2 {
+    color:var(--navy);
+    font-size:34px;
+}
+
+.section-title p {
+    color:#7c8d9a;
+    margin-top:7px;
+}
+
+.intro {
+    max-width:900px;
+    text-align:center;
+    margin:auto;
+    font-size:17px;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:35px;
+}
+
+.stat {
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 15px #00000009;
+}
+
+.stat h3 {
+    color:var(--blue);
+    font-size:28px;
+}
+
+/* HINH ANH */
+
+.gallery,.food {background:var(--sky);}
+
+.image-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.image-card {
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #00000010;
+    transition:.3s;
+}
+
+.image-card:hover {transform:translateY(-6px);}
+
+.image-card img {
+    width:100%;
+    height:235px;
+    object-fit:cover;
+    display:block;
+}
+
+.image-info {padding:18px;}
+
+.image-info h3 {
+    color:var(--blue);
+    margin:8px 0;
+}
+
+.tag {
+    display:inline-block;
+    background:var(--sky);
+    color:var(--blue);
+    padding:4px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* VIDEO */
+
+.videos {background:white;}
+
+.video-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.video-card {
+    background:var(--sky);
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #00000010;
+}
+
+.video-card iframe {
+    width:100%;
+    aspect-ratio:16/9;
+    border:0;
+    display:block;
+}
+
+.video-info {padding:18px;}
+
+.video-info h3 {color:var(--navy);}
+
+/* AM THUC */
+
+.food .image-card img {height:220px;}
+
+/* DICH VU */
+
+.services {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.service-card {
+    background:white;
+    padding:30px 20px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px #0000000d;
+}
+
+.service-card .icon {font-size:40px;}
+
+.service-card h3 {
+    color:var(--blue);
+    margin:10px 0;
+}
+
+/* TY GIA */
+
+.exchange {
+    background:linear-gradient(120deg,#103b5a,#1676a5);
+    color:white;
+    text-align:center;
+}
+
+.exchange .section-title h2,
+.exchange .section-title p {color:white;}
+
+.exchange-box {
+    max-width:700px;
+    background:white;
+    color:var(--navy);
+    margin:auto;
+    padding:30px;
+    border-radius:17px;
+}
+
+.exchange-box input {
+    width:100%;
+    padding:15px;
+    margin:15px 0;
+    border:1px solid #d7e5ed;
+    border-radius:9px;
+    font-size:19px;
+    text-align:center;
+}
+
+.exchange-result {
+    font-size:25px;
+    font-weight:bold;
+    color:var(--blue);
+}
+
+.exchange-note {
+    font-size:13px;
+    color:#718096;
+    margin-top:10px;
+}
+
+/* BANG GIA */
+
+.prices {background:white;}
+
+.price-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+}
+
+.price-card {
+    background:white;
+    border:1px solid #dfebf2;
+    border-radius:17px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #0000000c;
+    transition:.3s;
+}
+
+.price-card:hover {transform:translateY(-5px);}
+
+.price-card img {
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+}
+
+.price-info {padding:22px;}
+
+.price-info h3 {
+    color:var(--navy);
+    font-size:21px;
+    margin:10px 0;
+}
+
+.euro-price {
+    color:var(--blue);
+    font-size:28px;
+    font-weight:bold;
+}
+
+.vnd-price {
+    color:#d19b45;
+    font-size:21px;
+    font-weight:bold;
+    margin:3px 0 12px;
+}
+
+.price-info p {
+    font-size:14px;
+    margin-bottom:16px;
+}
+
+.price-info .btn {font-size:13px;}
+
+.price-note {
+    margin-top:25px;
+    background:var(--sky);
+    padding:20px;
+    border-left:4px solid var(--blue);
+    border-radius:8px;
+    font-size:14px;
+}
+
+/* BOOKING */
+
+.booking {
+    background:linear-gradient(120deg,#103b5a,#1676a5);
+    color:white;
+}
+
+.booking .section-title h2,
+.booking .section-title p {color:white;}
+
+.booking-form {
+    max-width:750px;
+    margin:auto;
+    padding:30px;
+    background:white;
+    border-radius:17px;
+    color:var(--text);
+}
+
+.form-group {margin-bottom:17px;}
+
+.form-group label {
+    display:block;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width:100%;
+    padding:13px;
+    border:1px solid #d8e5ed;
+    border-radius:8px;
+    font-size:15px;
+    font-family:Arial;
+}
+
+.form-group textarea {height:100px;}
+
+.booking-form button {
+    width:100%;
+    font-size:16px;
+}
+
+/* LIEN HE */
+
+.contact {
+    text-align:center;
+    background:white;
+}
+
+.contact p {margin:12px;}
+
+footer {
+    background:var(--navy);
+    color:white;
+    text-align:center;
+    padding:35px 15px;
+}
+
+footer h2 {
+    letter-spacing:3px;
+    color:white;
+}
+
+footer p {
+    margin-top:8px;
+    font-size:14px;
+}
+
+@media(max-width:950px) {
+    header {
+        flex-direction:column;
+        gap:12px;
+    }
+
+    nav {justify-content:center;}
+
+    .image-grid,.video-grid,.services {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    section {padding:50px 5%;}
+
+    .image-grid,.video-grid,.services,
+    .price-grid,.stats {
+        grid-template-columns:1fr;
+    }
+
+    .hero {min-height:470px;}
+
+    .hero h1 {letter-spacing:2px;}
+
+    .section-title h2 {font-size:27px;}
+
+    nav {gap:10px;}
+
+    nav a {font-size:12px;}
+
+    .booking-form {padding:20px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<header>
+    <div class="logo">ITALY<span>.</span></div>
+
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#gallery">Hình ảnh</a>
+        <a href="#videos">Video</a>
+        <a href="#food">Ẩm thực</a>
+        <a href="#services">Dịch vụ</a>
+        <a href="#prices">Bảng giá</a>
+        <a href="#booking">Đặt tour</a>
+        <a href="#contact">Liên hệ</a>
+    </nav>
+</header>
+
+<!-- TRANG CHU -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">WELCOME TO ITALY</span>
+        <h1>DISCOVER ITALY</h1>
+        <p>Khám phá vẻ đẹp bất tận của đất nước hình chiếc ủng.</p>
+        <a href="#gallery" class="btn">KHÁM PHÁ NGAY</a>
+    </div>
+</section>
+
+<!-- GIOI THIEU -->
+<section id="about">
+    <div class="section-title">
+        <h2>GIỚI THIỆU NƯỚC Ý</h2>
+        <p>Vùng đất của lịch sử, nghệ thuật và sự lãng mạn</p>
+    </div>
+
+    <div class="intro">
+        Italy là một quốc gia xinh đẹp nằm ở Nam Âu.
+        Nơi đây nổi tiếng với những công trình kiến trúc
+        cổ kính, các thành phố lãng mạn, nền ẩm thực
+        đặc sắc và phong cảnh Địa Trung Hải tuyệt đẹp.
+
+        Từ Rome, Venice, Florence đến Amalfi,
+        mỗi vùng đất đều mang một nét đẹp riêng
+        và những trải nghiệm khó quên.
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>ROME</h3>
+            <p>Thành phố lịch sử</p>
+        </div>
+        <div class="stat">
+            <h3>VENICE</h3>
+            <p>Thành phố kênh đào</p>
+        </div>
+        <div class="stat">
+            <h3>AMALFI</h3>
+            <p>Thiên đường biển</p>
+        </div>
+    </div>
+</section>
+
+<!-- HINH ANH -->
+<section class="gallery" id="gallery">
+    <div class="section-title">
+        <h2>THƯ VIỆN HÌNH ẢNH</h2>
+        <p>Những địa điểm nổi tiếng tại Italy</p>
+    </div>
+
+    <div class="image-grid">
+
+        <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=900"
+            alt="Rome Italy">
+            <div class="image-info">
+                <span class="tag">ROME</span>
+                <h3>Thành phố Rome</h3>
+                <p>Khám phá những công trình lịch sử nổi tiếng.</p>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=900"
+            alt="Venice Italy">
+            <div class="image-info">
+                <span class="tag">VENICE</span>
+                <h3>Venice lãng mạn</h3>
+                <p>Thành phố của những dòng kênh thơ mộng.</p>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?w=900"
+            alt="Amalfi Italy">
+            <div class="image-info">
+                <span class="tag">AMALFI</span>
+                <h3>Bờ biển Amalfi</h3>
+                <p>Những ngôi nhà đầy màu sắc bên bờ biển.</p>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1525874684015-58379d421a52?w=900"
+            alt="Italy">
+            <div class="image-info">
+                <span class="tag">FLORENCE</span>
+                <h3>Florence</h3>
+                <p>Thành phố nghệ thuật thời Phục Hưng.</p>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1543429257-3eb0b65d9f6c?w=900"
+            alt="Pisa Italy">
+            <div class="image-info">
+                <span class="tag">PISA</span>
+                <h3>Tháp nghiêng Pisa</h3>
+                <p>Biểu tượng kiến trúc độc đáo của nước Ý.</p>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900"
+            alt="Cinque Terre Italy">
+            <div class="image-info">
+                <span class="tag">CINQUE TERRE</span>
+                <h3>Làng ven biển</h3>
+                <p>Những ngôi làng nhiều màu sắc bên sườn núi.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- VIDEO -->
+<section class="videos" id="videos">
+    <div class="section-title">
+        <h2>VIDEO KHÁM PHÁ ITALY</h2>
+        <p>Cùng trải nghiệm nước Ý qua những thước phim</p>
+    </div>
+
+    <div class="video-grid">
+
+        <div class="video-card">
+            <iframe
+                src="https://www.youtube.com/embed/rKY-unSAzF8"
+                title="Italy Travel"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+            <div class="video-info">
+                <h3>Khám phá Italy</h3>
+                <p>Hành trình đến những thành phố xinh đẹp.</p>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <iframe
+                src="https://www.youtube.com/embed/Z_FrG58Ul7s"
+                title="Italy Drone"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+            <div class="video-info">
+                <h3>Italy từ trên cao</h3>
+                <p>Ngắm nhìn phong cảnh tuyệt đẹp của nước Ý.</p>
+            </div>
+        </div>
+
+        <div class="video-card">
+            <iframe
+                src="https://www.youtube.com/embed/wKVwNyAUYPc"
+                title="Rome Travel"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+            <div class="video-info">
+                <h3>Hành trình Rome</h3>
+                <p>Khám phá thành phố lịch sử nổi tiếng.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- AM THUC -->
+<section class="food" id="food">
+    <div class="section-title">
+        <h2>ẨM THỰC ITALY</h2>
+        <p>Thưởng thức những món ăn truyền thống</p>
+    </div>
+
+    <div class="image-grid">
+
+        <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=900"
+            alt="Pizza">
+            <div class="image-info">
+                <h3>Pizza</h3>
+                <p>Món bánh truyền thống nổi tiếng thế giới.</p>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=900"
+            alt="Pasta">
+            <div class="image-info">
+                <h3>Pasta</h3>
+                <p>Mì Ý với nhiều loại nước sốt hấp dẫn.</p>
+            </div>
+        </div>
+
+        <div class="image-card">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=900"
+            alt="Gelato">
+            <div class="image-info">
+                <h3>Gelato</h3>
+                <p>Kem Italy với nhiều hương vị đặc trưng.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DICH VU -->
+<section id="services">
+    <div class="section-title">
+        <h2>DỊCH VỤ DU LỊCH</h2>
+        <p>Những dịch vụ hỗ trợ hành trình khám phá nước Ý</p>
+    </div>
+
+    <div class="services">
+
+        <div class="service-card">
+            <div class="icon">✈️</div>
+            <h3>Vé máy bay</h3>
+            <p>Tham khảo các chuyến bay đến Italy.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🏨</div>
+            <h3>Khách sạn</h3>
+            <p>Tìm hiểu các lựa chọn lưu trú.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🚌</div>
+            <h3>Tour du lịch</h3>
+            <p>Khám phá các thành phố và địa điểm nổi tiếng.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- DOI TIEN -->
+<section class="exchange" id="exchange">
+    <div class="section-title">
+        <h2>CÔNG CỤ ĐỔI TIỀN</h2>
+        <p>Quy đổi Euro sang tiền Việt Nam</p>
+    </div>
+
+    <div class="exchange-box">
+        <label for="euroInput">
+            Nhập số tiền Euro (€)
+        </label>
+
+        <input
+            id="euroInput"
+            type="number"
+            min="0"
+            value="100"
+            oninput="convertMoney()">
+
+        <p>Số tiền Việt Nam tương ứng:</p>
+
+        <div class="exchange-result" id="vndResult">
+            2.825.000 VNĐ
+        </div>
+
+        <p class="exchange-note">
+            Tỷ giá tham khảo: 1 EUR = 28.250 VNĐ.
+            Tỷ giá thực tế có thể thay đổi.
+        </p>
+    </div>
+</section>
+
+<!-- BANG GIA -->
+<section class="prices" id="prices">
+    <div class="section-title">
+        <h2>BẢNG GIÁ THAM QUAN ITALY</h2>
+        <p>Giá vé tham khảo tại các địa điểm nổi tiếng</p>
+    </div>
+
+    <div class="price-grid">
+
+        <!-- COLOSSEUM -->
+        <div class="price-card">
+            <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=900"
+            alt="Colosseum Rome">
+
+            <div class="price-info">
+                <span class="tag">ROME</span>
+                <h3>Vé tham quan Colosseum</h3>
+
+                <div class="euro-price">18 €</div>
+                <div class="vnd-price">≈ 508.500 VNĐ</div>
+
+                <p>
+                    Vé người lớn cơ bản, bao gồm Colosseum,
+                    Roman Forum và Palatine theo điều kiện vé.
+                </p>
+
+                <a class="btn"
+                href="https://ticketing.colosseo.it/en/"
+                target="_blank" rel="noopener">
+                    ĐẶT VÉ CHÍNH THỨC
+                </a>
+            </div>
+        </div>
+
+        <!-- GONDOLA -->
+        <div class="price-card">
+            <img src="https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=900"
+            alt="Gondola Venice">
+
+            <div class="price-info">
+                <span class="tag">VENICE</span>
+                <h3>Trải nghiệm thuyền Gondola</h3>
+
+                <div class="euro-price">90 €</div>
+                <div class="vnd-price">≈ 2.542.500 VNĐ</div>
+
+                <p>
+                    Chuyến đi ban ngày 30 phút.
+                    Giá tính theo thuyền, tối đa 5 người,
+                    không phải giá cho mỗi người.
+                </p>
+
+                <a class="btn"
+                href="https://www.comune.venezia.it/it/content/servizio-gondola"
+                target="_blank" rel="noopener">
+                    XEM GIÁ CHÍNH THỨC
+                </a>
+            </div>
+        </div>
+
+        <!-- UFFIZI -->
+        <div class="price-card">
+            <img src="https://images.unsplash.com/photo-1525874684015-58379d421a52?w=900"
+            alt="Florence Italy">
+
+            <div class="price-info">
+                <span class="tag">FLORENCE</span>
+                <h3>Vé bảo tàng Uffizi</h3>
+
+                <div class="euro-price">29 €</div>
+                <div class="vnd-price">≈ 819.250 VNĐ</div>
+
+                <p>
+                    Vé người lớn mua trước ngày tham quan
+                    tại bảo tàng nghệ thuật nổi tiếng Florence.
+                </p>
+
+                <a class="btn"
+                href="https://www.uffizi.it/en/pages/tickets-fares"
+                target="_blank" rel="noopener">
+                    ĐẶT VÉ CHÍNH THỨC
+                </a>
+            </div>
+        </div>
+
+        <!-- GONDOLA NIGHT -->
+        <div class="price-card">
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900"
+            alt="Venice Italy">
+
+            <div class="price-info">
+                <span class="tag">VENICE NIGHT</span>
+                <h3>Gondola buổi tối</h3>
+
+                <div class="euro-price">110 €</div>
+                <div class="vnd-price">≈ 3.107.500 VNĐ</div>
+
+                <p>
+                    Chuyến đi buổi tối 35 phút.
+                    Giá tính theo thuyền, tối đa 5 người.
+                </p>
+
+                <a class="btn"
+                href="https://www.comune.venezia.it/it/content/servizio-gondola"
+                target="_blank" rel="noopener">
+                    XEM GIÁ CHÍNH THỨC
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="price-note">
+        <strong>LƯU Ý VỀ GIÁ:</strong><br>
+        - Giá được quy đổi theo tỷ giá tham khảo
+        1 EUR = 28.250 VNĐ ngày 02/12/2026.<br>
+        - Colosseum: 18 € là vé cơ bản người lớn.<br>
+        - Uffizi: 29 € là vé mua trước ngày tham quan.<br>
+        - Gondola: 90 € ban ngày và 110 € ban đêm,
+        giá tính cho cả thuyền tối đa 5 người.<br>
+        - Giá có thể thay đổi theo thời điểm, loại vé
+        và chính sách của từng địa điểm.<br>
+        - Chưa bao gồm vé máy bay, khách sạn,
+        ăn uống và các chi phí di chuyển.
+    </div>
+</section>
+
+<!-- DAT TOUR -->
+<section class="booking" id="booking">
+    <div class="section-title">
+        <h2>ĐĂNG KÝ ĐẶT TOUR</h2>
+        <p>Hãy để lại thông tin để lên kế hoạch cho chuyến đi</p>
+    </div>
+
+    <form class="booking-form" id="bookingForm">
+
+        <div class="form-group">
+            <label>Họ và tên</label>
+            <input type="text"
+            placeholder="Nhập họ tên"
+            required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email"
+            placeholder="Nhập email"
+            required>
+        </div>
+
+        <div class="form-group">
+            <label>Số điện thoại</label>
+            <input type="tel"
+            placeholder="Nhập số điện thoại"
+            required>
+        </div>
+
+        <div class="form-group">
+            <label>Địa điểm muốn tham quan</label>
+            <select required>
+                <option value="">-- Chọn địa điểm --</option>
+                <option>Rome</option>
+                <option>Venice</option>
+                <option>Florence</option>
+                <option>Amalfi</option>
+                <option>Pisa</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày dự kiến</label>
+            <input type="date" required>
+        </div>
+
+        <div class="form-group">
+            <label>Số lượng người</label>
+            <input type="number"
+            min="1"
+            max="30"
+            placeholder="Nhập số người"
+            required>
+        </div>
+
+        <div class="form-group">
+            <label>Ghi chú</label>
+            <textarea placeholder="Nhập yêu cầu của bạn..."></textarea>
+        </div>
+
+        <button class="btn" type="submit">
+            GỬI ĐĂNG KÝ
+        </button>
+
+    </form>
+</section>
+
+<!-- LIEN HE -->
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>LIÊN HỆ VỚI CHÚNG TÔI</h2>
+        <p>Cảm ơn bạn đã ghé thăm website Italy Travel</p>
+    </div>
+
+    <p>📍 Địa chỉ: Việt Nam</p>
+    <p>📧 Email: italytravel@gmail.com</p>
+    <p>☎ Hotline: 0123 456 789</p>
+    <p>🌍 Website: ITALY TRAVEL</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>ITALY TRAVEL</h2>
+    <p>Discover Italy - Experience the Beauty</p>
+    <p>© 2026 ITALY TRAVEL. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// TY GIA EURO SANG VND
+const exchangeRate = 28250;
+
+function convertMoney() {
+    let euro = Number(
+        document.getElementById("euroInput").value
+    );
+
+    if (!Number.isFinite(euro) || euro < 0) {
+        euro = 0;
+    }
+
+    let vnd = euro * exchangeRate;
+
+    document.getElementById("vndResult").innerText =
+        Math.round(vnd).toLocaleString("vi-VN") + " VNĐ";
+}
+
+convertMoney();
+
+// FORM DANG KY DEMO
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert(
+        "Cảm ơn bạn đã đăng ký!\n" +
+        "Chúng tôi đã nhận thông tin trên giao diện demo."
+    );
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
